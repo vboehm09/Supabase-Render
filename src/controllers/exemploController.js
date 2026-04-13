@@ -4,15 +4,15 @@ export const criar = async (req, res) => {
     try {
         if (!req.body) {
             return res.status(400).json({ error: 'Corpo da requisição vazio. Envie os dados!' });
-        }
+        }        
 
-        const { nome, estado } = req.body;
+        const { nome, estado, preco, foto, documento } = req.body;
 
         if (!nome){
             return res.status(400).json({ error: 'O campo "nome" é obrigatório!' });
         }
 
-        const exemplo = new ExemploModel({ nome, estado, preco: parseFloat(preco) });
+        const exemplo = new ExemploModel({ nome, estado, preco: parseFloat(preco), foto, documento });
         const data = await exemplo.criar();
 
         return res.status(201).json({ message: 'Registro criado com sucesso!', data });
